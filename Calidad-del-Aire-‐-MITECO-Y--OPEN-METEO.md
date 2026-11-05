@@ -38,6 +38,42 @@ Para Granada podemos utilizar como referencia:
 - Latitud: 37.1882.
 - Longitud: -3.6067.
 
+### Ejemplo del formato de los descargables
+#### Miteco
+```CSV
+
+cod_estacion,nombre,tipo,latitud,longitud,activa,fecha,indice,debido_a
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T01:00:00,1,"SO2,NO2,O3,PM10,PM2.5"
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T02:00:00,1,"SO2,NO2,O3,PM10,PM2.5"
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T03:00:00,1,"SO2,NO2,O3,PM10,PM2.5"
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T07:00:00,2,O3
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T08:00:00,2,O3
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T09:00:00,2,O3
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T10:00:00,2,O3
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T11:00:00,2,O3
+1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T20:00:00,2,O3
+```
+#### Open-Meteo
+```CSV
+latitude,longitude,elevation,utc_offset_seconds,timezone,timezone_abbreviation
+37.2,-3.6000004,689.0,3600,Europe/Madrid,GMT+1
+
+time,pm10 (μg/m³),pm2_5 (μg/m³),carbon_monoxide (μg/m³),carbon_dioxide (ppm)
+2026-11-05T00:00,8.5,7.1,127.0,459
+2026-11-05T01:00,7.6,5.8,121.0,456
+2026-11-05T02:00,6.5,4.9,118.0,454
+2026-11-05T03:00,6.5,4.6,116.0,453
+2026-11-05T04:00,6.2,4.5,112.0,452
+2026-11-05T05:00,6.1,4.5,113.0,452
+2026-11-05T06:00,7.1,5.5,117.0,453
+2026-11-05T07:00,11.2,7.0,128.0,453
+2026-11-05T08:00,10.5,7.7,151.0,452
+2026-11-05T09:00,12.4,9.5,163.0,451
+2026-11-05T10:00,11.4,9.3,146.0,450
+2026-11-05T11:00,8.9,6.4,132.0,448
+2026-11-05T12:00,7.3,5.0,122.0,446
+```
+
 ## Datos que necesitamos
 
 Para Dermallorente nos interesa identificar:
@@ -99,39 +135,3 @@ En Open-Meteo, el modelo europeo tiene una resolución aproximada de 11 km. Aunq
 No debemos tratar los índices de ambas fuentes como valores directamente equivalentes sin revisar sus escalas y métodos de cálculo.
 
 También debemos conservar la procedencia y distinguir los datos registrados de las predicciones, ya que describen situaciones diferentes.
-
-## Ejemplo del formato de los descargables
-## Miteco
-```CSV
-
-cod_estacion,nombre,tipo,latitud,longitud,activa,fecha,indice,debido_a
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T01:00:00,1,"SO2,NO2,O3,PM10,PM2.5"
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T02:00:00,1,"SO2,NO2,O3,PM10,PM2.5"
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T03:00:00,1,"SO2,NO2,O3,PM10,PM2.5"
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T07:00:00,2,O3
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T08:00:00,2,O3
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T09:00:00,2,O3
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T10:00:00,2,O3
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T11:00:00,2,O3
-1055001,VALDEREJO,FONDO,42.8752,-3.2317,true,2026-10-29T20:00:00,2,O3
-```
-## Open-Meteo
-```CSV
-latitude,longitude,elevation,utc_offset_seconds,timezone,timezone_abbreviation
-37.2,-3.6000004,689.0,3600,Europe/Madrid,GMT+1
-
-time,pm10 (μg/m³),pm2_5 (μg/m³),carbon_monoxide (μg/m³),carbon_dioxide (ppm)
-2026-11-05T00:00,8.5,7.1,127.0,459
-2026-11-05T01:00,7.6,5.8,121.0,456
-2026-11-05T02:00,6.5,4.9,118.0,454
-2026-11-05T03:00,6.5,4.6,116.0,453
-2026-11-05T04:00,6.2,4.5,112.0,452
-2026-11-05T05:00,6.1,4.5,113.0,452
-2026-11-05T06:00,7.1,5.5,117.0,453
-2026-11-05T07:00,11.2,7.0,128.0,453
-2026-11-05T08:00,10.5,7.7,151.0,452
-2026-11-05T09:00,12.4,9.5,163.0,451
-2026-11-05T10:00,11.4,9.3,146.0,450
-2026-11-05T11:00,8.9,6.4,132.0,448
-2026-11-05T12:00,7.3,5.0,122.0,446
-``
